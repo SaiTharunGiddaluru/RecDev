@@ -1,0 +1,337 @@
+{
+  "info": {
+    "name": "RekSystem Supabase API",
+    "description": "PostgREST endpoints and Edge Functions for the RekSystem backend.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Users (Profiles)",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/users?id=eq.UPDATE_WITH_UUID",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "users"],
+              "query": [{ "key": "id", "value": "eq.UPDATE_WITH_UUID" }]
+            }
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"display_name\": \"New Name\",\n  \"bio\": \"Updated bio...\"\n}"
+            },
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/users?id=eq.UPDATE_WITH_UUID",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "users"],
+              "query": [{ "key": "id", "value": "eq.UPDATE_WITH_UUID" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Media",
+      "item": [
+        {
+          "name": "Get Media By Type",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/media?type=eq.book",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "media"],
+              "query": [{ "key": "type", "value": "eq.book" }]
+            }
+          }
+        },
+        {
+          "name": "Search Media by Title",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/media?title=ilike.*matrix*",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "media"],
+              "query": [{ "key": "title", "value": "ilike.*matrix*" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. User Library",
+      "item": [
+        {
+          "name": "Get User Library",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/user_library?select=*,media(*)&user_id=eq.UPDATE_WITH_UUID",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "user_library"],
+              "query": [
+                { "key": "select", "value": "*,media(*)" },
+                { "key": "user_id", "value": "eq.UPDATE_WITH_UUID" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add to Library",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Prefer", "value": "return=representation" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"UPDATE_WITH_UUID\",\n  \"media_id\": \"UPDATE_WITH_UUID\",\n  \"status\": \"planned\"\n}"
+            },
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/user_library",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "user_library"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Threads",
+      "item": [
+        {
+          "name": "Get Threads for Media",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/threads?media_id=eq.UPDATE_WITH_UUID",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "threads"],
+              "query": [{ "key": "media_id", "value": "eq.UPDATE_WITH_UUID" }]
+            }
+          }
+        },
+        {
+          "name": "Create Thread",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Prefer", "value": "return=representation" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": \"UPDATE_WITH_UUID\",\n  \"title\": \"Discussion title...\",\n  \"created_by\": \"UPDATE_WITH_UUID\"\n}"
+            },
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/threads",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "threads"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Messages",
+      "item": [
+        {
+          "name": "Get Messages in Thread",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/messages?thread_id=eq.UPDATE_WITH_UUID&order=created_at.asc",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "messages"],
+              "query": [
+                { "key": "thread_id", "value": "eq.UPDATE_WITH_UUID" },
+                { "key": "order", "value": "created_at.asc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Post Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Prefer", "value": "return=representation" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"thread_id\": \"UPDATE_WITH_UUID\",\n  \"user_id\": \"UPDATE_WITH_UUID\",\n  \"content\": \"My thoughts on this...\"\n}"
+            },
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/messages",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "messages"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Drift Metrics",
+      "item": [
+        {
+          "name": "Get User Drift",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/drift_metrics?user_id=eq.UPDATE_WITH_UUID&order=calculated_at.desc&limit=1",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "drift_metrics"],
+              "query": [
+                { "key": "user_id", "value": "eq.UPDATE_WITH_UUID" },
+                { "key": "order", "value": "calculated_at.desc" },
+                { "key": "limit", "value": "1" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Notifications",
+      "item": [
+        {
+          "name": "Get Unread Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/notifications?user_id=eq.UPDATE_WITH_UUID&is_read=eq.false&order=created_at.desc",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "notifications"],
+              "query": [
+                { "key": "user_id", "value": "eq.UPDATE_WITH_UUID" },
+                { "key": "is_read", "value": "eq.false" },
+                { "key": "order", "value": "created_at.desc" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mark as Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "apikey", "value": "{{ANON_KEY}}" },
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_read\": true\n}"
+            },
+            "url": {
+              "raw": "{{SUPABASE_URL}}/rest/v1/notifications?id=eq.UPDATE_WITH_UUID",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["rest", "v1", "notifications"],
+              "query": [{ "key": "id", "value": "eq.UPDATE_WITH_UUID" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Edge Functions",
+      "item": [
+        {
+          "name": "Get Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/functions/v1/recommendation_engine",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["functions", "v1", "recommendation_engine"]
+            }
+          }
+        },
+        {
+          "name": "Recalculate Drift",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{USER_JWT}}" }
+            ],
+            "url": {
+              "raw": "{{SUPABASE_URL}}/functions/v1/calculate_drift",
+              "host": ["{{SUPABASE_URL}}"],
+              "path": ["functions", "v1", "calculate_drift"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "SUPABASE_URL",
+      "value": "https://<PROJECT_REF>.supabase.co",
+      "type": "string"
+    },
+    {
+      "key": "ANON_KEY",
+      "value": "your-anon-key",
+      "type": "string"
+    },
+    {
+      "key": "USER_JWT",
+      "value": "your-user-jwt",
+      "type": "string"
+    }
+  ]
+}
